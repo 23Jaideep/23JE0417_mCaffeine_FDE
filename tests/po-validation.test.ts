@@ -1,0 +1,7 @@
+import { describe,it,expect } from "vitest";
+import { parseMoney,parseDate,validatePO } from "../src/lib/po-validation";
+import { isReadablePDFText } from "../src/lib/pdf-readability";
+describe("parseMoney",()=>{it.each([["₹1,24,500.00",12450000],["Rs. 124500",12450000],["INR 1,24,500",12450000],["124,500",12450000]])("parses %s",(v,n)=>expect(parseMoney(v)).toBe(n));});
+describe("parseDate",()=>{it.each([["15-11-2026","2026-11-15"],["15/11/2026","2026-11-15"],["15.11.2026","2026-11-15"],["15 Nov 2026","2026-11-15"]])("parses %s",(v,n)=>expect(parseDate(v)).toBe(n));});
+describe("validatePO",()=>{const base={po_number:"PO-1",po_date:"2026-11-15",vendor_name:"Vendor",total_paise:10000,items:[{description:"Item",qty:1,unit_price_paise:10000,line_total_paise:10100}]};it("allows exactly ₹1 line and PO tolerance",()=>expect(validatePO(base).errors).toHaveLength(0));it("flags more than ₹1 mismatch",()=>expect(validatePO({...base,total_paise:10101}).errors.length).toBeGreaterThan(0));it("warns when there are no lines",()=>expect(validatePO({...base,items:[]}).warnings).toContain("Line items not checked"));});
+describe("PDF readability",()=>{it("rejects garbled sample text",()=>expect(isReadablePDFText("@@@###\\\\\\\\\\\\\\\\\\\\")).toBe(false));it("accepts readable PO text",()=>expect(isReadablePDFText("PURCHASE ORDER PO Number: PO-2026-001\nPO Date: 15 Nov 2026\nTotal: 100")).toBe(true));});

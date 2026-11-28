@@ -6,13 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@next/env": "^16.4.6",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.18",
-    "next": "16.4.6",
+    "next": "^16.4.6",
     "pdf-parse": "^1.1.1",
     "pg": "^8.23.1",
     "react": "19.3.0",
@@ -26,6 +28,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
   }
 }

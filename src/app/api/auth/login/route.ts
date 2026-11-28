@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { createSession } from "@/lib/auth";
+import { logError } from "@/lib/logger";
 
 export async function POST(req: NextRequest) {
   try {
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Login error:", error);
+    logError("Login failed", error, req);
 
     return NextResponse.json(
       { error: "Unable to log in" },
