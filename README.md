@@ -6,54 +6,107 @@ Name: Jaideep Kaur
 
 ## Project Overview
 
-A Purchase Order Approval Tool for managing
-purchase orders and their approval workflow.
 
-## Technology Stack
+# PEP Brands — Purchase Order Approval Tool
 
-- Next.js
-- TypeScript
+A web application for creating, submitting, reviewing and approving purchase orders.
+
+## Tech Stack
+
+- Next.js with TypeScript
 - Supabase PostgreSQL
-- Node.js
-- Vercel
-- GitHub
+- Supabase private Storage
+- Node.js PostgreSQL driver (`pg`)
+- bcryptjs for password hashing
+- jose for JWT session management
+- pdf-parse for PDF text extraction
+- Vercel for deployment
 
-## Current Implementation
+## Features
 
-Phase 0:
-- Next.js application initialized.
-- Supabase PostgreSQL connection established.
-- Database-backed health endpoint implemented.
-- Application deployed on Vercel.
+### Authentication and roles
+- Password hashing with bcrypt.
+- JWT-based sessions stored in HTTP-only cookies.
+- Creator and approver permissions.
+- Server-side authentication and authorization checks.
 
-## Environment Variables
+### Purchase orders
+- Create purchase orders with multiple line items.
+- Store money as integer paise.
+- Validate quantities, unit prices and PO totals.
+- Prevent duplicate PO numbers.
+- Edit draft and rejected POs.
 
-Create a `.env.local` file using `.env.example`.
+### Approval workflow
+- Draft → Submitted → Approved or Rejected.
+- Rejected POs can be edited and resubmitted.
+- Creators cannot approve their own POs.
+- Database transactions and row locking protect status changes.
+- Action history is append-only.
 
-Required:
-- DATABASE_URL
+### PDF handling
+- Private Supabase Storage bucket.
+- Maximum upload size: 5 MB.
+- PDF file signature validation.
+- Temporary signed URLs for viewing.
+- Readable PDF text extraction with manual fallback.
 
-Never commit actual credentials.
+## Demo Accounts
 
-## Run Locally
+| Username | Password | Role |
+|---|---|---|
+| creator1 | Creator@123 | Creator |
+| creator2 | Creator@123 | Creator |
+| approver1 | Approver@123 | Approver |
+| lead1 | Lead@123 | Creator + Approver |
 
-```bash
-npm install
-npm run dev
-```
+These are demonstration credentials. Change them before any real use.
 
-Application: http://localhost:3000
+## Local Setup
 
-Health: http://localhost:3000/api/health
+1. Install dependencies:
 
-## Deployment
+   `npm install`
 
-Live URL: https://pep-po-approvalvercelapp.vercel.app/
+2. Create `.env.local` using `.env.example` as a reference.
 
-## Future Implementation
+3. Configure the Supabase database and run `supabase/schema.sql`.
 
-- User authentication and authorization.
-- Purchase order management.
-- Approval and rejection workflow.
-- PDF upload and text extraction.
-- Action history and audit logging.
+4. Create a private Supabase Storage bucket named `po-pdfs`.
+
+5. Seed demo users:
+
+   `npx tsx scripts/seed.ts`
+
+6. Start the application:
+
+   `npm run dev`
+
+7. Open http://localhost:3000.
+
+## Workflow
+
+1. Log in as a creator.
+2. Create a PO with line items.
+3. Upload its PDF.
+4. Review the PDF extraction preview, if available.
+5. Submit the PO.
+6. Log in as an approver.
+7. Open the submitted PO and approve or reject it.
+8. If rejected, log back in as the creator, edit it and resubmit.
+9. Review the action history.
+
+## Important Limitations
+
+- PDF text extraction uses basic text parsing and pattern matching.
+- Scanned PDFs require manual data entry; OCR is not implemented.
+- Extracted suggestions must be reviewed by the user.
+- This is an assignment MVP, not a production financial approval system.
+
+## Security Notes
+
+- Database credentials and the Supabase service-role key must remain server-side.
+- The PDF bucket must remain private.
+- Session cookies are HTTP-only.
+- API endpoints enforce authentication and role checks.
+- PO status transitions and action logging use database transactions.
