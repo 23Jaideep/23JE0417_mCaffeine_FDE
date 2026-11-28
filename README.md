@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# PEP Brands – PO Approval Tool
 
-First, run the development server:
+Admission Number: 23JE0417
+Name: Jaideep Kaur
+
+## Project Overview
+
+A Purchase Order Approval Tool for managing
+purchase orders and their approval workflow.
+
+## Technology Stack
+
+- Next.js
+- TypeScript
+- Supabase PostgreSQL
+- Node.js
+- Vercel
+- GitHub
+
+## Current Implementation
+
+Phase 0:
+- Next.js application initialized.
+- Supabase PostgreSQL connection established.
+- Database-backed health endpoint implemented.
+- Application deployed on Vercel.
+
+## Environment Variables
+
+Create a `.env.local` file using `.env.example`.
+
+Required:
+- DATABASE_URL
+
+Never commit actual credentials.
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Application: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Health: http://localhost:3000/api/health
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Live URL: https://pep-po-approvalvercelapp.vercel.app/
 
-To learn more about Next.js, take a look at the following resources:
+## Future Implementation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- User authentication and authorization.
+- Purchase order management.
+- Approval and rejection workflow.
+- PDF upload and text extraction.
+- Action history and audit logging.
